@@ -57,6 +57,7 @@ def convert_directory(dicom_directory, output_folder, compression=True, reorient
                 logger.warning("Unable to read: %s" % file_path)
                 traceback.print_exc()
 
+    used_filenames = set()  
     # start converting one by one
     for series_id, dicom_input in dicom_series.items():
         base_filename = ""
@@ -77,6 +78,16 @@ def convert_directory(dicom_directory, output_folder, compression=True, reorient
                                                                dicom_input[0].ProtocolName))
             else:
                 base_filename = _remove_accents(dicom_input[0].SeriesInstanceUID)
+            if not base_filename:
+                base_filename = _remove_accents(str(series_id)) or str(series_id)
+            if base_filename in used_filenames:
+                suffix = 2
+                while '%s_%s' % (base_filename, suffix) in used_filenames:
+                    suffix += 1
+                unique_filename = '%s_%s' % (base_filename, suffix)
+                logger.warning('Duplicate series name %s, using %s instead', base_filename, unique_filename)
+                base_filename = unique_filename
+            used_filenames.add(base_filename)
             logger.info('--------------------------------------------')
             logger.info('Start converting %s' % base_filename)
             if compression:
