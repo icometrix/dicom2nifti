@@ -400,7 +400,7 @@ def get_fd_array_value(tag, count):
         for i in range(count):
             start = i * 8
             stop = (i + 1) * 8
-            values.append(struct.unpack('d', tag.value[start:stop])[0])
+            values.append(struct.unpack('<d', tag.value[start:stop])[0])
         return numpy.array(values)
     return tag.value
 
@@ -412,7 +412,7 @@ def get_fd_value(tag):
     :param tag: the tag to read
     """
     if tag.VR == 'OB' or tag.VR == 'UN':
-        value = struct.unpack('d', tag.value)[0]
+        value = struct.unpack('<d', tag.value)[0]
         return value
     return tag.value
 
@@ -425,7 +425,7 @@ def set_fd_value(tag, value):
     :param tag: the tag to read
     """
     if tag.VR == 'OB' or tag.VR == 'UN':
-        value = struct.pack('d', value)
+        value = struct.pack('<d', value)
     tag.value = value
 
 
@@ -436,7 +436,7 @@ def get_fl_value(tag):
     :param tag: the tag to read
     """
     if tag.VR == 'OB' or tag.VR == 'UN':
-        value = struct.unpack('f', tag.value)[0]
+        value = struct.unpack('<f', tag.value)[0]
         return value
     return tag.value
 
@@ -462,7 +462,7 @@ def get_ss_value(tag):
     """
     # data is int formatted as string so convert te string first and cast to int
     if tag.VR == 'OB' or tag.VR == 'UN':
-        value = struct.unpack('h', tag.value)[0]
+        value = struct.unpack('<h', tag.value)[0]
         return value
     return tag.value
 
@@ -475,7 +475,7 @@ def set_ss_value(tag, value):
     :param tag: the tag to read
     """
     if tag.VR == 'OB' or tag.VR == 'UN':
-        value = struct.pack('h', value)
+        value = struct.pack('<h', value)
     tag.value = value
 
 
